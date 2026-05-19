@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply Leave – Leave Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; }
+    nav { background: #1e3a5f; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    nav .brand { color: #fff; font-weight: 700; font-size: 1.1rem; }
+    nav .links a { color: #cbd5e1; text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+    .container { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    .card { background: #fff; border-radius: 14px; padding: 36px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    h2 { color: #1e3a5f; margin-bottom: 24px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.93rem; margin-bottom: 16px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #3b82f6; }
+    textarea { resize: vertical; min-height: 100px; }
+    .row { display: flex; gap: 14px; }
+    .row > div { flex: 1; }
+    .btn-submit { width: 100%; padding: 12px; background: #1e3a5f; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .btn-submit:hover { background: #2563eb; }
+    .error-msg { color: #b91c1c; font-size: 0.8rem; margin-top: -12px; margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 16px; color: #2563eb; font-size: 0.88rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav>
+  <span class="brand">🎓 Leave Portal</span>
+  <div class="links">
+    <a href="/student/dashboard">Dashboard</a>
+    <a href="/student/history">History</a>
+    <a href="/logout">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h2>📝 Apply for Leave</h2>
+
+    <form th:action="@{/student/apply}" th:object="${leaveRequest}" method="post">
+      <label>Leave Type</label>
+      <select th:field="*{leaveType}" required>
+        <option value="">Select type</option>
+        <option value="MEDICAL">Medical</option>
+        <option value="PERSONAL">Personal</option>
+        <option value="ACADEMIC">Academic</option>
+        <option value="EMERGENCY">Emergency</option>
+        <option value="OTHER">Other</option>
+      </select>
+      <div class="error-msg" th:if="${#fields.hasErrors('leaveType')}" th:errors="*{leaveType}"></div>
+
+      <div class="row">
+        <div>
+          <label>Start Date</label>
+          <input type="date" th:field="*{startDate}" required>
+          <div class="error-msg" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></div>
+        </div>
+        <div>
+          <label>End Date</label>
+          <input type="date" th:field="*{endDate}" required>
+          <div class="error-msg" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></div>
+        </div>
+      </div>
+
+      <label>Reason</label>
+      <textarea th:field="*{reason}" placeholder="Describe your reason (min 10 characters)…"></textarea>
+      <div class="error-msg" th:if="${#fields.hasErrors('reason')}" th:errors="*{reason}"></div>
+
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      <button type="submit" class="btn-submit">Submit Application</button>
+    </form>
+
+    <a href="/student/dashboard" class="back-link">← Back to Dashboard</a>
+  </div>
+</div>
+</body>
+</html>
